@@ -12,23 +12,27 @@ const QuantityCounter = memo(({maxCountProduct, setSelectedCountProduct, selecte
     const debounce = useDebounce(setSelectedCountProduct, 200);
 
     const decrement = ():void => {
-        if(selectedCountProduct! > 1){
-            setInputValue(String(selectedCountProduct! - 1))
-            debounce(selectedCountProduct! - 1)
-        }else{
-            setInputValue("1");
-            debounce(1)
+        const currentInputValue = inputValue
+        let calculation = 1;
+
+        if(Number(currentInputValue) > 1){
+            calculation = Number(currentInputValue) - 1
         }
+
+        setInputValue(String(calculation))
+        debounce(calculation)
     }
 
     const increment = ():void => {
-        if(selectedCountProduct! < maxCountProduct!){
-            setInputValue(String(selectedCountProduct! + 1));
-            debounce(selectedCountProduct! + 1);
-        }else{
-            setInputValue(maxCountProduct!.toString());
-            debounce(maxCountProduct!)
+        const currentInputValue = inputValue
+        let calculation = maxCountProduct!;
+
+        if(Number(currentInputValue) < maxCountProduct!){
+            calculation = Number(currentInputValue) + 1
         }
+
+        setInputValue(String(calculation))
+        debounce(calculation)
     }
 
     const handleBlur = ():void => {
