@@ -59,7 +59,7 @@ const CartStore = create<TypeCartStore>()(
                 set((state) => {
                     if(!item) return {basket: [...state.basket]}
                     return{
-                        basket: state.basket.filter(el => el.product !== item),
+                        basket: state.basket.filter(el => el.product.id !== item.id),
                         totals: state.totals.filter(el => el.itemId !== item.id),
                     }
                 })
