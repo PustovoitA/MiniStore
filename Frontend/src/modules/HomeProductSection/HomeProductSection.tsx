@@ -20,7 +20,7 @@ const HomeProductSection = () => {
   const watchesQuery = usePhonesOrWatches("smart-watches", watchPage, limitProductsOnPage);
 
   return (
-    <div className="flex flex-col gap-20 justify-center items-center w-full px-4 unselectable">
+    <div className="container flex flex-col gap-20 justify-center items-center px-4 unselectable">
       <Products
       title="MOBILE PRODUCTS"
       page={phonePage}

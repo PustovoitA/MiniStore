@@ -1,4 +1,8 @@
 const ShopModule = () => {
-  return <>shop</>
+  return <>
+    <article className="container">
+      shop
+    </article>
+  </>
 }
 export default ShopModule

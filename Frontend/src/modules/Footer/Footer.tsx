@@ -8,8 +8,8 @@ import FooterBottom from "./components/FooterBottom";
 
 const Footer = () => {
   return (
-    <div className="flex flex-col gap-10 items-center justify-center w-full px-4">
-      <footer className="flex flex-col gap-10 w-full sm:w-(--width) max-w-full">
+    <div className="flex flex-col gap-10 items-center justify-center w-full">
+      <footer className="container flex flex-col gap-10">
 
         <section>
           <Insta />

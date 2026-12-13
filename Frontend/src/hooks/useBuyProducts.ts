@@ -10,7 +10,7 @@ const buyProducts = async (quantity: number, id: string) => {
         body: JSON.stringify({quantity}),
     });
 
-    if(!res.ok) throw new Error(`Purchase failed: ${res.status}`);
+  if (!res.ok) throw new Error(`Purchase failed: ${res.status}`);
 
     return res.json();
 }

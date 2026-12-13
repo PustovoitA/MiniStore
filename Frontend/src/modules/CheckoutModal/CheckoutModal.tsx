@@ -52,7 +52,7 @@ const CheckoutModal = () => {
             </span>
         </section>
         <FormProvider {...methods}>
-            <section className="mx-auto flex w-full max-w-310 flex-col items-stretch justify-center gap-4 px-4 font-[Jost] lg:flex-row lg:items-start lg:gap-6">
+            <section className="container mx-auto flex flex-col items-stretch justify-center gap-4 px-4 font-[Jost] lg:flex-row lg:items-start lg:gap-6">
                 <form id="checkout" onSubmit={methods.handleSubmit(onSubmit)} className="flex w-full flex-col gap-3.75 lg:w-[calc(100%-360px)]">
                     <Contacts/>
                     <Delivery/>
@@ -64,7 +64,7 @@ const CheckoutModal = () => {
             </section>
         </FormProvider>
 
-        <div 
+        <div
         className="justify-center items-center w-full h-full bg-black/60 backdrop-blur-md fixed z-999 inset-0"
         style={{
             display: confirmationIsOpet ? "flex" : "none"

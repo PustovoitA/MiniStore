@@ -17,8 +17,8 @@ const SubscibeBuner = () => {
         reset();
     }
     return (
-        <div className="my-10 sm:my-20 flex items-center justify-center w-full px-4">
-            <section className="w-full sm:w-(--width) max-w-full py-10 sm:py-20 px-6 sm:px-10 bg-(--black-block-color) flex flex-col lg:flex-row items-center justify-around gap-8 md:gap-6">
+        <div className="container my-10 sm:my-20 flex items-center justify-center px-4">
+            <section className="w-full py-10 sm:py-20 px-6 sm:px-10 bg-(--black-block-color) flex flex-col lg:flex-row items-center justify-around gap-8 md:gap-6">
                 <div className="leading-9 sm:leading-11.25 text-center lg:text-left">
                     <h1 className="font-[Jost] text-2xl sm:text-3xl text-(--white-color) tracking-[1px]">
                     SUBSCRIBE US NOW

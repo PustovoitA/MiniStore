@@ -10,11 +10,13 @@ import { Button } from "@/ui/Button"
 import type { InputType } from "@/ui/types/InputTypes"
 
 import { calculateDiscount } from "@/assets/discount"
+import type { UseMutationResult } from "@tanstack/react-query"
+import type { Product } from "@/types/Product"
 
 interface Props{
     setConfirmationIsOpet: (arg0:boolean) => void,
     data: InputType | undefined,
-    purchase: any
+    purchase: UseMutationResult<Product[], Error, { product: Product | undefined; quantity: number; }[] | [], unknown>
 }
 
 
@@ -40,7 +42,6 @@ const Confirmation = ({setConfirmationIsOpet, purchase, data}:Props) => {
 
 
     const ConfirmFn = () => {
-        purchase.isPending 
         purchase.mutate(itemsToBuy, {
             onSuccess: () => {
                 setConfirmationIsOpet(false);
@@ -49,7 +50,7 @@ const Confirmation = ({setConfirmationIsOpet, purchase, data}:Props) => {
                 scrolToTop();
                 showToast("success", "Your order has been placed successfully!");
             },
-            onError: (error:string) => {
+            onError: (error:Error) => {
                 console.log("Unable to purchase the item; please try again later.");
                 console.error(`ERROR: ${error}`);
                 showToast("error", "Unable to complete your purchase. Please try again later.");

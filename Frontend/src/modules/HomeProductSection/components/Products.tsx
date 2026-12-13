@@ -19,7 +19,7 @@ export const Products = ({title, page, setPage, isLoading, isError, data}:Props)
     const {limitProductsOnPage, maxProducts} = paginationConfig
 
     return (<>
-        <section className="mobile_sec flex flex-col items-center gap-5 w-full sm:w-(--width) max-w-full">
+        <section className="mobile_sec flex flex-col items-center gap-5 w-full">
             <div className="title flex items-center justify-between w-full font-[Jost]">
                 <h1 className="text-xl sm:text-2xl md:text-3xl">{title}</h1>
                 <div>
@@ -55,7 +55,7 @@ export const Products = ({title, page, setPage, isLoading, isError, data}:Props)
                 ))}
             </div>
             }
-      
+
         </section>
     </>)
 }

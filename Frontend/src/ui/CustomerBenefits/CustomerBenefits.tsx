@@ -24,8 +24,8 @@ const CustomerBenefits = () => {
     ];
 
     return (
-        <div className="flex items-center justify-center w-full px-4 sm:px-8 lg:px-0">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 w-full max-w-(--width)">
+        <div className="container flex items-center justify-between px-4 sm:px-8 lg:px-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full gap-x-8 gap-y-10">
                 {benefits.map(({ icon, title, text }) => (
                     <div key={title} className="flex flex-col items-center sm:items-start text-center sm:text-left">
                         <div className="flex items-center gap-3">
