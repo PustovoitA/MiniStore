@@ -32,7 +32,7 @@ const InStoreInterface = () => {
             formStateError={formState}
             setValue={setValue}
             width="100%"
-            required={false}
+            required="This field is required"
             ClassName=""
             />
         </div>

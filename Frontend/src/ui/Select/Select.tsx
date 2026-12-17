@@ -27,44 +27,53 @@ const Select = ({name, register, options, placeholder, errorMassage, formStateEr
     }
     const debounceSerch = useDebounce(serchStore, 300);
 
-    return (<div className="flex flex-col relative">
-        <input
-        onFocus = {() => setIsOpen(true) }
-        onInput={(e) => {
-            const value = e.target as HTMLInputElement
-            debounceSerch(value.value)
-         }}
-        className="border border-(--border) px-5.5 py-3.75 bg-(--white-color) outline-0 appearance-none cursor-pointer"
-        style={{width:width}}
-        placeholder={placeholder}
-        {...register(name, {
-            required: required,
-            validate: (value) => {
+    return (
+      <div className="flex flex-col">
+        <div className="relative" style={{ width }}>
+          <input
+            onFocus={() => setIsOpen(true)}
+            onInput={(e) => debounceSerch(e.currentTarget.value)}
+            className="w-full border border-(--border) px-5.5 py-3.75 bg-(--white-color) outline-0 appearance-none cursor-pointer"
+            placeholder={placeholder}
+            autoComplete="off"
+            {...register(name, {
+              required: required,
+              validate: (value) => {
                 if (!value) return true
                 return options.some((el) => el.label.toLowerCase().includes(value.toLowerCase())) || errorMassage
-            },
-            onBlur: () => setIsOpen(false)
-        })}
-        />
+              },
+              onBlur: () => setIsOpen(false)
+            })}
+          />
 
-        <div className={`flex items-center justify-center bg-(--grey-light-color) rounded-[50%] w-[30px] h-[30px] cursor-pointer absolute right-3 top-[25%]`}>
+          <div className="flex items-center justify-center bg-(--grey-light-color) rounded-full w-[30px] h-[30px] cursor-pointer absolute right-3 top-1/2 -translate-y-1/2">
             <span className={`material-symbols-outlined transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}>
-                keyboard_arrow_down
+              keyboard_arrow_down
             </span>
+          </div>
+
+          {isOpen ? (
+            <ul className="list-none absolute top-full left-0 z-10 w-full max-h-[200px] overflow-y-auto border border-(--border) bg-white">
+              {renderOptions.map(el => (
+                <li
+                  key={el.value}
+                  onMouseDown={(e) => { e.preventDefault(); handleSelect(el.label) }}
+                  className="p-1 w-full cursor-pointer hover:bg-(--grey-light-color)"
+                >
+                  {el.label}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
-        {isOpen
-        ? formStateError?.errors[name]?.message
-        ? <span className="absolute top-full text-black w-full border border-(--border) p-1">{formStateError.errors[name]?.message as string}</span>
-        : <div className="list-none absolute top-full border border-(--border) bg-white w-full scroll-auto max-h-[200px] overflow-y-auto">
-            {renderOptions.map(el => <li onMouseDown={(e) => {e.preventDefault(); handleSelect(el.label)}} className="p-1 cursor-pointer w-full hover:bg-(--grey-light-color)" key={el.value}>{el.label}</li>)}
-        </div>
-        : null
-        }
-        
-
-        
-    </div>)
+        {formStateError?.errors[name]?.message ? (
+          <span className="ml-3.75 text-red-600">
+            {formStateError.errors[name]?.message as string}
+          </span>
+        ) : null}
+      </div>
+    )
 }
 
 export default Select
