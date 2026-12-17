@@ -3,10 +3,13 @@ import CartStore from "@/store/CartStore";
 import CheckoutState from "@/store/CheckoutState";
 import { Button } from "@/ui/Button";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const formatPrice = (price: number) => `$${price.toFixed(2)}`;
 
 const Order = () => {
+    const navigate = useNavigate();
+
     const basket = CartStore((state) => state.basket);
     const buyNowProduct = CheckoutState((state) => state.buyNowProduct);
     const products = buyNowProduct === null ? basket : [buyNowProduct];
@@ -24,12 +27,12 @@ const Order = () => {
     const total = subtotal - discount;
 
     return (
-        <aside 
+        <aside
         style={{boxShadow: "0 0 10px 0 rgb(0 0 0 / 0.2)"}}
         className="w-full bg-white p-10 sm:p-6 lg:p-5 xl:p-6 box-border rounded-2xl">
             <div className="mb-5 flex items-center justify-between gap-3">
                 <h2 className="text-xl font-semibold text-(--black-text-color)">Your order</h2>
-                <a href="/Cart" className="shrink-0 text-sm font-medium text-(--blue-color) hover:underline">Edit</a>
+                <span onClick={() => navigate(-1)} className="shrink-0 text-sm font-medium text-(--blue-color) hover:underline">Edit</span>
             </div>
 
             <div className="max-h-72 space-y-5 overflow-y-auto pr-1">
