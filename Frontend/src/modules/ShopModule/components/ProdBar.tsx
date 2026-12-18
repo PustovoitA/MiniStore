@@ -21,7 +21,7 @@ const ProdBar = () => {
         <p className="cursor-pointer">Default sorting</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-x-2 gap-y-6">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-8">
         {mockProducts.map((item) => (
           <ProductCart key={item.id} item={item} />
         ))}
