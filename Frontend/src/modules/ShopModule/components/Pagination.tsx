@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 export const Pagination = () => {
   return (
-    <nav className="flex items-center justify-center gap-4 mt-10 font-[Jost]">
+    <nav className="flex items-center justify-center gap-2 md:gap-4 mt-8 md:mt-10 font-[Jost]">
       <button className="text-gray-300 cursor-pointer">
         <ChevronLeft size={28} />
       </button>
