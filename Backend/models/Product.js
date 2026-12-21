@@ -34,6 +34,8 @@ const productSchema = new mongoose.Schema(
     id: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     type: { type: String, required: true }, // 'phone' | 'smart-watches' и т.д.
+    brand: { type: String }, // 'Apple' | 'Samsung' ... (для фильтра Brands)
+    tags: { type: [String], default: [] }, // ['white', 'cheap'] (для фильтра Tags)
     price: { type: Number, required: true },
     count: { type: Number, required: true, default: 0, min: 0 },
     status: {
