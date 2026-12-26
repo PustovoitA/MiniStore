@@ -2,7 +2,8 @@ const Product = require('../models/Product')
 
 // GET /api/products
 // Фильтрация: ?type=phone&status=sale
-// Пагинация: ?_page=1&_limit=5 (общее число товаров приходит в заголовке X-Total-Count)
+// Пагинация: ?_page=1&_limit=5 — тогда ответ { products, total }
+// Без пагинации ответ остаётся обычным массивом
 async function getAllProducts(req, res) {
   try {
     const filter = {}
@@ -12,19 +13,23 @@ async function getAllProducts(req, res) {
     const page = Number(req.query._page)
     const limit = Number(req.query._limit)
 
+    const isPaginated = page > 0 && limit > 0
+
     let query = Product.find(filter).sort({ _id: 1 }) // стабильный порядок, иначе страницы могут "плавать"
-    if (page > 0 && limit > 0) {
+    if (isPaginated) {
       query = query.skip((page - 1) * limit).limit(limit)
+    }
+
+    if (!isPaginated) {
+      return res.json(await query)
     }
 
     const [products, total] = await Promise.all([
       query,
-      Product.countDocuments(filter)
+      Product.countDocuments(filter) // считает все подходящие под фильтр, без skip и limit
     ])
 
-    res.set('X-Total-Count', String(total))
-    res.set('Access-Control-Expose-Headers', 'X-Total-Count') // иначе браузер скроет заголовок от фронтенда
-    res.json(products)
+    res.json({ products, total })
   } catch (error) {
     res.status(500).json({ message: 'Ошибка при получении товаров', error: error.message })
   }
