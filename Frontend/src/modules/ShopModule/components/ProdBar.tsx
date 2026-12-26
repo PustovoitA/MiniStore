@@ -16,7 +16,7 @@ const mockProducts = Array.from({ length: 9 }, (_, i) => ({
 
 
 const ProdBar = () => {
-  const { data, isLoading, isError }: UseQueryResult<NoInfer<Product[] | undefined>, Error> = useShopProducts();
+  const { data }: UseQueryResult<NoInfer<Product[] | undefined>, Error> = useShopProducts();
 
   return (
     <section className="flex-1 min-w-0">
