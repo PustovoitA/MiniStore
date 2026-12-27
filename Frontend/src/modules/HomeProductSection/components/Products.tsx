@@ -11,12 +11,13 @@ interface Props {
     setPage: (i:number) => void,
     isLoading: boolean,
     isError: boolean,
-    data: Product[] | undefined,
+    data: {products: Product[], total: number} | undefined,
 }
 
 export const Products = ({title, page, setPage, isLoading, isError, data}:Props) => {
 
     const {limitProductsOnPage, maxProducts} = paginationConfig
+    const products = data?.products
 
     return (<>
         <section className="mobile_sec flex flex-col items-center gap-5 w-full">
@@ -33,7 +34,7 @@ export const Products = ({title, page, setPage, isLoading, isError, data}:Props)
                 ? new Array(5).fill(0).map((_,id) => <SkeletonCard key={id}/>)
                 : isError
                 ? <p>Error</p>
-                : data?.map((el: Product) => (
+                : products?.map((el: Product) => (
                     <ProductCart key={el.id} item={el} />
                     ))
                 }

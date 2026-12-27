@@ -8,17 +8,17 @@ export type ProductsResponse = {
     last: number;
     pages: number;
     items: number;
-    data: Product[];
+    data: {products: Product[], total: number};
 };
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
-const getPhonesOrWatches = async (type: string, page: number, limit: number): Promise<Product[]> => {
+const getPhonesOrWatches = async (type: string, page: number, limit: number): Promise<{products: Product[], total:number}> => {
     const response = await fetch(`${BASE_URL}/products?type=${type}&_page=${page}&_limit=${limit}`);
     if (!response.ok) {
         throw new Error(`Something not ok with response: ${response.status}`);
     }
-    return response.json();
+    return await response.json();
 }
 
 export const usePhonesOrWatches = (type: string, page: number, limit: number) => {
