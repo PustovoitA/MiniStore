@@ -3,12 +3,16 @@ import { useNavigate } from "react-router-dom"
 const Logo = () => {
     const navigation = useNavigate();
     return(<>
-        <h1
-        onClick={() => {navigation("/Home")}}
-        className="font-[Jost] text-3xl sm:text-2xl md:text-3xl cursor-pointer">
-            MiniStore
-            <span className="text-(--blue-color)">.</span>
-        </h1>
+        <label className="flex items-center gap-2.5 cursor-pointer" onClick={() => {navigation("/Home")}}>
+            <img className="w-[30px] h-[30px]" src="favicon.svg" alt="" />
+            <h1
+            className="font-[Jost] text-3xl sm:text-2xl md:text-3xl">
+                MiniStore
+                <span className="text-(--blue-color)">.</span>
+            </h1>
+        </label>
+        
+        
     </>)
 }
 
