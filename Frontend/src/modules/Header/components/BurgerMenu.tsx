@@ -1,46 +1,66 @@
 import { blockScroling, unblockScroling } from "@/assets/blockScroling";
-import { useState } from "react"
-import List from "./List";
+import { useEffect, useState } from "react"
+import MobileList from "./MobileList";
 import Toolbar from "./Toolbar";
 
-
 const BurgerMenu = () => {
-    const [menuIsOpen, setMenuValue] = useState(false)
+    const [menuIsOpen, setMenuIsOpen] = useState(false)
+    const closeMenu = () => setMenuIsOpen(false)
 
-    const openMenu = () => {
-        setMenuValue(true);
+    useEffect(() => {
+        if (!menuIsOpen) return;
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setMenuIsOpen(false);
+        }
+
+        const desktop = window.matchMedia("(min-width: 64rem)");
+        const onResize = () => { if (desktop.matches) setMenuIsOpen(false); }
+
         blockScroling();
-    }
-    const closeMenu = () => {
-        setMenuValue(false);
-        unblockScroling();
-    }
+        desktop.addEventListener("change", onResize);
+        window.addEventListener("keydown", onKeyDown);
 
-    return (<div className="flex items-center justify-center sm:hidden">
-        <span onClick={() => openMenu()} className="material-symbols-outlined cursor-pointer">menu</span>
+        return () => {
+            unblockScroling();
+            desktop.removeEventListener("change", onResize);
+            window.removeEventListener("keydown", onKeyDown);
+        }
+    }, [menuIsOpen])
+
+    return (<>
+        <button type="button" aria-label="Open menu" aria-expanded={menuIsOpen}
+            onClick={() => setMenuIsOpen(true)} className="flex cursor-pointer">
+            <span className="material-symbols-outlined">menu</span>
+        </button>
 
         <div
-            className={`w-full h-full fixed z-20 top-0 right-0 bg-[#00000074] backdrop-blur-md transition-opacity duration-300 ${
-                menuIsOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            onClick={closeMenu}
+            className={`lg:hidden fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 ${
+                menuIsOpen ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
-            onClick={() => closeMenu()}
-        >
+        />
 
-            <div onClick={() => closeMenu()} className="bg-[#fff0] h-full w-[50%] absolute left-0 top-0"></div>
-            <div
-                className={`flex items-start justify-center bg-[#fff] h-full w-[50%] absolute right-0 top-0 rounded-tl-2xl rounded-bl-2xl transition-transform duration-300 ease-in-out ${
-                    menuIsOpen ? "translate-x-0" : "translate-x-full"
-                }`}
-                onClick={(e) => e.stopPropagation()}
-            >
-                <span onClick={() => closeMenu()} className="material-symbols-outlined cursor-pointer absolute top-2 left-2">close</span>
-                <div className="flex flex-col items-center gap-4.5 mt-15">
-                    <Toolbar closer={closeMenu} />
-                    <List closer={closeMenu} />
-                </div>
+        <aside
+            className={`lg:hidden fixed top-0 left-0 z-50 flex h-dvh w-[85%] max-w-90 flex-col bg-white transition-all duration-300 ease-in-out ${
+                menuIsOpen ? "translate-x-0 visible" : "-translate-x-full invisible"
+            }`}
+        >
+            <div className="flex justify-end border-b border-neutral-200 p-3.5">
+                <button type="button" aria-label="Close menu" onClick={closeMenu} className="flex cursor-pointer">
+                    <span className="material-symbols-outlined">close</span>
+                </button>
             </div>
-        </div>
-    </div>)
+
+            <nav className="flex-1 overflow-y-auto">
+                <MobileList closer={closeMenu} />
+            </nav>
+
+            <div className="flex justify-center bg-neutral-100 py-4 sm:hidden">
+                <Toolbar closer={closeMenu} />
+            </div>
+        </aside>
+    </>)
 }
 
 export default BurgerMenu
