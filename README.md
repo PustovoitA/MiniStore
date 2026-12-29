@@ -1,4 +1,4 @@
-# MiniStore 🛒
+# <img width="30" height="30" alt="image" src="./Frontend/public/favicon.svg" /> MiniStore
 
 MiniStore is a frontend e-commerce project created to practice modern React development, application architecture, and UI design.
 
